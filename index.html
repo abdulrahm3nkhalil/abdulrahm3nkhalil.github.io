@@ -445,6 +445,40 @@ body.shake{animation:pageShake .45s ease-in-out 1}
  .btn.p{animation:none}
  body.shake{animation:none}
 }
+
+/* ===== round 6 ===== */
+.scroll-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;
+ width:30px;height:30px;display:grid;place-items:center;opacity:.55;transition:opacity .3s}
+.scroll-hint:hover{opacity:1}
+.scroll-hint span{display:block;width:11px;height:11px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+ transform:rotate(45deg);animation:hintBob 1.7s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.35}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+@media(max-width:940px){.scroll-hint{bottom:10px}}
+.sec-head h2{display:inline-block;position:relative;padding-bottom:14px}
+.sec-head h2:after{content:"";position:absolute;right:0;bottom:0;height:3px;width:0;
+ background-image:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 11px);
+ transition:width .85s var(--ease) .12s}
+.sec-head.in h2:after{width:100%}
+.faq details[open] summary:after{content:"+";transform:rotate(45deg)}
+nav a:not(.nav-cta):not(.active),.ft-links a,.lk{position:relative}
+nav a:not(.nav-cta):not(.active):after,.ft-links a:after{content:"";position:absolute;right:0;left:0;bottom:-6px;height:2px;
+ background-image:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);
+ transform:scaleX(0);transform-origin:right;transition:transform .32s var(--ease)}
+nav a:not(.nav-cta):not(.active):hover:after,.ft-links a:hover:after{transform:scaleX(1)}
+.lk:after{content:"";position:absolute;right:16px;left:16px;bottom:7px;height:2px;
+ background-image:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);
+ transform:scaleX(0);transform-origin:right;transition:transform .32s var(--ease)}
+.lk:hover:after{transform:scaleX(1)}
+.ft-type{font-family:Inter,monospace;font-size:11.5px;letter-spacing:3.4px;color:rgba(255,255,255,.34);
+ padding-top:22px;display:flex;align-items:center;gap:2px;direction:ltr;justify-content:flex-start}
+.ft-type .ft-caret{display:inline-block;width:3px;height:12px;background:var(--accent);opacity:0}
+.ft-type.done .ft-caret{animation:caretBlink 1.05s steps(1) infinite}
+.ft-type.typing .ft-caret{opacity:1}
+@media (prefers-reduced-motion:reduce){
+ .scroll-hint span{animation:none}
+ .sec-head h2:after{transition:none;width:100%}
+ .ft-type .ft-caret{display:none}
+}
 </style><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -487,7 +521,7 @@ body.shake{animation:pageShake .45s ease-in-out 1}
   <div class="hero-note">أندرويد · مجاني · من غير إعلانات</div>
  </div>
  <div class="portrait"><img src="portrait.jpg" alt="Abdulrahman Khalil"></div>
-</div></div>
+</div><a class="scroll-hint" href="#apps" aria-label="\u0627\u0646\u0632\u0644"><span></span></a></div>
 
 <section id="apps"><div class="wrap">
  <div class="sec-head"><div class="label">01 — THE APPS</div><h2>التطبيقات</h2></div>
@@ -589,6 +623,7 @@ body.shake{animation:pageShake .45s ease-in-out 1}
   <div>© 2026 عبدالرحمن خليل</div>
   <div><a href="https://github.com/abdulrahm3nkhalil/ak-grab/releases/latest">AK Grab</a> · <a href="https://github.com/abdulrahm3nkhalil/ak-deutsch/releases/latest">AK Deutsch</a></div>
  </div>
+ <div class="ft-type" id="ftType" data-text="ABDULRAHMAN KHALIL"><span id="ftText"></span><span class="ft-caret"></span></div>
 </div></footer>
 
 <script>
@@ -1065,6 +1100,33 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
    setTimeout(function(){ document.body.classList.remove('shake'); }, 500);
   }
  },{passive:true});
+})();
+</script>
+<script>
+/* ===== round 6 ===== */
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var box=document.getElementById('ftType'), out=document.getElementById('ftText');
+ if(!box||!out) return;
+ var full=box.getAttribute('data-text')||'';
+ if(reduce){ out.textContent=full; return; }
+ var played=false;
+ var run=function(){
+  if(played) return; played=true;
+  box.classList.add('typing');
+  var i=0;
+  var step=function(){
+   out.textContent=full.slice(0,i);
+   i++;
+   if(i<=full.length) setTimeout(step, 62+Math.random()*45);
+   else { box.classList.remove('typing'); box.classList.add('done'); }
+  };
+  step();
+ };
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect()}})},{threshold:.6});
+  io.observe(box);
+ } else run();
 })();
 </script>
 </body></html>
