@@ -418,7 +418,55 @@ html.pxc,html.pxc *{cursor:none !important}
  border:2px solid var(--accent);background:rgba(245,197,24,.16);
  transition:width .16s var(--ease),height .16s var(--ease),background .16s}
  #pxcur.click{width:8px;height:8px;background:var(--accent)}
-</style></head><body>
+
+.issues{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.issues .btn{font-size:13.5px;padding:11px 20px}
+
+/* ===== round 5 ===== */
+.hero h1 .caret{display:inline-block;width:4px;height:.78em;background:var(--accent);margin-left:10px;vertical-align:-0.04em;
+ opacity:0;animation:caretShow .01s linear var(--cd,1.3s) forwards,caretBlink 1.05s steps(1) var(--cd,1.3s) infinite}
+@keyframes caretShow{to{opacity:1}}
+@keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.portrait .glitch-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px;
+ border:0;box-shadow:none;opacity:0;pointer-events:none;animation:none !important}
+.portrait .glitch-layer.on{animation:gl .36s steps(3) 1 !important}
+@keyframes gl{
+ 0%{opacity:.92;transform:translate(-5px,0);filter:hue-rotate(28deg) saturate(2.2);clip-path:inset(0 0 0 0)}
+ 33%{opacity:.92;transform:translate(6px,1px);filter:hue-rotate(-28deg) saturate(1.4);clip-path:inset(20% 0 46% 0)}
+ 66%{opacity:.86;transform:translate(-4px,-1px);filter:hue-rotate(16deg);clip-path:inset(56% 0 14% 0)}
+ 100%{opacity:0;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
+.pxburst{display:block;position:fixed;width:5px;height:5px;background:var(--accent);pointer-events:none;z-index:190;
+ animation:pxburst .62s cubic-bezier(.16,.84,.3,1) forwards}
+@keyframes pxburst{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35)}}
+.btn.p{animation:btnPulse 4s ease-in-out infinite}
+@keyframes btnPulse{0%,84%,100%{box-shadow:0 0 0 0 rgba(245,197,24,0)}88%{box-shadow:0 0 0 5px rgba(245,197,24,.2)}94%{box-shadow:0 0 0 11px rgba(245,197,24,0)}}
+body.shake{animation:pageShake .45s ease-in-out 1}
+@keyframes pageShake{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){
+ .hero h1 .caret{animation:none;opacity:1}
+ .portrait .glitch-layer{display:none}
+ .pxburst{display:none}
+ .btn.p{animation:none}
+ body.shake{animation:none}
+}
+</style><link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AK">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://abdulrahm3nkhalil.github.io/#person","name":"Abdulrahman Khalil","alternateName":"\u0639\u0628\u062f\u0627\u0644\u0631\u062d\u0645\u0646 \u062e\u0644\u064a\u0644","url":"https://abdulrahm3nkhalil.github.io/","image":"https://abdulrahm3nkhalil.github.io/portrait.jpg","jobTitle":"Android app developer","sameAs":["https://github.com/abdulrahm3nkhalil","https://www.facebook.com/Abdulrahm3nkhalil","https://instagram.com/abdulrahm3nkhalil","https://tiktok.com/@abdulrahm3nkhalil","https://t.me/abdulrahm3nkhalil"]},
+{"@type":"SoftwareApplication","name":"AK Grab","operatingSystem":"Android 7+","applicationCategory":"MultimediaApplication","url":"https://abdulrahm3nkhalil.github.io/","downloadUrl":"https://github.com/abdulrahm3nkhalil/ak-grab/releases/latest","softwareVersion":"4.0.3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://abdulrahm3nkhalil.github.io/#person"}},
+{"@type":"SoftwareApplication","name":"AK Deutsch","operatingSystem":"Android 6+","applicationCategory":"EducationalApplication","url":"https://abdulrahm3nkhalil.github.io/","downloadUrl":"https://github.com/abdulrahm3nkhalil/ak-deutsch/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://abdulrahm3nkhalil.github.io/#person"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"\u0644\u064a\u0647 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0634 \u0639\u0644\u0649 Google Play\u061f","acceptedAnswer":{"@type":"Answer","text":"\u062c\u0648\u062c\u0644 \u0628\u0644\u0627\u064a \u0628\u064a\u0645\u0646\u0639 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0645\u0646 \u064a\u0648\u062a\u064a\u0648\u0628. \u0639\u0634\u0627\u0646 \u0643\u062f\u0647 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0628\u064a\u0646\u0632\u0644 \u0645\u0646 GitHub \u0645\u0628\u0627\u0634\u0631\u0629."}},
+{"@type":"Question","name":"\u0625\u0632\u0627\u064a \u0623\u062b\u0628\u0651\u062a\u0647\u061f","acceptedAnswer":{"@type":"Answer","text":"\u0646\u0632\u0651\u0644 \u0645\u0644\u0641 \u0627\u0644\u0640APK \u0645\u0646 \u0635\u0641\u062d\u0629 \u0627\u0644\u0625\u0635\u062f\u0627\u0631\u0627\u062a\u060c \u0627\u0641\u062a\u062d\u0647\u060c \u0648\u0644\u0648 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f \u0633\u0623\u0644\u0643 \u0627\u0633\u0645\u062d \u0628\u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631 \u062f\u0647."}},
+{"@type":"Question","name":"\u0628\u064a\u062c\u0645\u0639 \u0628\u064a\u0627\u0646\u0627\u062a\u061f","acceptedAnswer":{"@type":"Answer","text":"\u0644\u0623. \u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628 \u0648\u0644\u0627 \u062a\u0633\u062c\u064a\u0644\u060c \u0648\u0645\u0641\u064a\u0634 \u0625\u0639\u0644\u0627\u0646\u0627\u062a \u0648\u0644\u0627 \u062a\u062a\u0628\u0651\u0639. \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0628\u064a\u062d\u0635\u0644 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632\u0643."}},
+{"@type":"Question","name":"\u0639\u0646\u062f\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0642\u062f\u064a\u0645\u0629 3.0\u060c \u0623\u0639\u0645\u0644 \u0625\u064a\u0647\u061f","acceptedAnswer":{"@type":"Answer","text":"4.0 \u0645\u0628\u0646\u064a \u0645\u0646 \u062c\u062f\u064a\u062f \u0628\u0645\u0641\u062a\u0627\u062d \u062a\u0648\u0642\u064a\u0639 \u062c\u062f\u064a\u062f\u060c \u0641\u0627\u0645\u0633\u062d \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0642\u062f\u064a\u0645\u0629 \u0627\u0644\u0623\u0648\u0644 \u0648\u0628\u0639\u062f\u064a\u0646 \u062b\u0628\u0651\u062a \u0627\u0644\u062c\u062f\u064a\u062f\u0629."}}
+]}
+]}
+</script>
+</head><body>
 <div id="intro"><img src="logo-mark.png" alt=""><div class="in-bar"></div></div>
 <div id="progress"></div>
 
@@ -497,6 +545,10 @@ html.pxc,html.pxc *{cursor:none !important}
    <p>لأ. مفيش حساب ولا تسجيل، ومفيش إعلانات ولا تتبّع. التحميل بيحصل على جهازك انت.</p></details>
   <details><summary>عندي النسخة القديمة 3.0، أعمل إيه؟</summary>
    <p>4.0 مبني من جديد بمفتاح توقيع جديد، فامسح النسخة القديمة الأول وبعدين ثبّت الجديدة.</p></details>
+  </div>
+ <div class="issues">
+  <a class="btn s" href="https://github.com/abdulrahm3nkhalil/ak-grab/issues/new?title=%5BBug%5D%20&amp;body=**App%20version%3A**%20%0A**Android%20version%3A**%20%0A**Phone%3A**%20%0A%0A**What%20happened%3A**%20">ابلغ عن مشكلة</a>
+  <a class="btn s" href="https://github.com/abdulrahm3nkhalil/ak-grab/issues/new?title=%5BIdea%5D%20&amp;body=**What%20you%20want%3A**%20">اقترح حاجة</a>
  </div>
 </div></section>
 
@@ -741,6 +793,7 @@ html.pxc,html.pxc *{cursor:none !important}
    var c=txt[i];
    frag += '<span class="ch" style="animation-delay:'+(0.15+i*0.035).toFixed(3)+'s">'+(c===' '?'&nbsp;':c)+'</span>';
   }
+  frag += '<span class="caret" style="--cd:'+(0.15+txt.length*0.035+0.5).toFixed(2)+'s"></span>';
   h1.innerHTML=frag;
  }
  var px=document.querySelector('.hero-px');
@@ -982,6 +1035,57 @@ function AKGame(canvas){
   ov.addEventListener('click',function(e){ if(e.target===ov) hide(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape' && open) hide(); });
  }
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}
+</script>
+<script>
+/* ===== round 5 ===== */
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(reduce) return;
+
+ /* portrait glitch */
+ var por=document.querySelector('.portrait'), pimg=por&&por.querySelector('img');
+ if(por&&pimg){
+  var gl=pimg.cloneNode(true);
+  gl.className='glitch-layer'; gl.setAttribute('alt',''); gl.removeAttribute('id');
+  por.appendChild(gl);
+  var fire=function(){ gl.classList.remove('on'); void gl.offsetWidth; gl.classList.add('on');
+   setTimeout(function(){ gl.classList.remove('on'); }, 420); };
+  setTimeout(function(){ fire(); setInterval(fire, 6400+Math.random()*2400); }, 3200);
+ }
+
+ /* pixels burst on click */
+ document.addEventListener('pointerdown',function(e){
+  if(e.target.closest && e.target.closest('#game')) return;
+  for(var i=0;i<10;i++){
+   var d=document.createElement('i');
+   d.className='pxburst';
+   var a=Math.random()*Math.PI*2, dist=26+Math.random()*48;
+   d.style.left=(e.clientX-2)+'px';
+   d.style.top=(e.clientY-2)+'px';
+   d.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(1)+'px');
+   d.style.setProperty('--dy',(Math.sin(a)*dist).toFixed(1)+'px');
+   d.style.animationDelay=(Math.random()*0.05).toFixed(3)+'s';
+   document.body.appendChild(d);
+   (function(el){ setTimeout(function(){ el.remove(); }, 760); })(d);
+  }
+ },{passive:true});
+
+ /* small shake when the page reaches the bottom */
+ var lastShake=0;
+ addEventListener('scroll',function(){
+  var y=window.scrollY||0;
+  var bottom=(document.documentElement.scrollHeight-window.innerHeight);
+  if(bottom<=0) return;
+  if(y>=bottom-8 && Date.now()-lastShake>5000){
+   lastShake=Date.now();
+   document.body.classList.add('shake');
+   setTimeout(function(){ document.body.classList.remove('shake'); }, 500);
+  }
+ },{passive:true});
 })();
 </script>
 </body></html>
