@@ -282,6 +282,20 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
  .qr{display:flex;width:100%}
  .rel{padding:16px 16px}
 }
+
+/* ===== motion additions ===== */
+.hero{overflow:hidden}
+.hero-grid-bg{position:absolute;inset:-8%;pointer-events:none;z-index:0;
+ background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:64px 64px;transition:transform .7s cubic-bezier(.16,.84,.3,1);will-change:transform}
+.hero .wrap{position:relative;z-index:1}
+.btn.p{position:relative;overflow:hidden;isolation:isolate}
+.btn.p:after{content:"";position:absolute;top:-20%;bottom:-20%;width:46%;left:-70%;z-index:2;pointer-events:none;
+ background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));
+ transform:skewX(-18deg);animation:shim 5.2s ease-in-out infinite}
+@keyframes shim{0%,74%{left:-70%}100%{left:135%}}
+.shot{transition:transform .45s cubic-bezier(.16,.84,.3,1);will-change:transform}
+@media(prefers-reduced-motion:reduce){.btn.p:after{animation:none}.hero-grid-bg{transition:none}.shot{transition:none}}
 </style></head><body>
 <div id="intro"><img src="logo-mark.png" alt=""><div class="in-bar"></div></div>
 <div id="progress"></div>
@@ -290,7 +304,7 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
 <nav><a href="#apps">التطبيقات</a><a href="#links">تواصل</a>
 <a class="nav-cta" href="https://github.com/abdulrahm3nkhalil/ak-grab/releases/latest">حمّل التطبيق</a></nav></header>
 
-<div class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid">
+<div class="hero" id="top"><div class="hero-glow"></div><div class="hero-grid-bg"></div><div class="wrap hero-grid">
  <div class="hero-in">
   <h1>Abdulrahman Khalil</h1>
   <div class="handle"><span>@abdulrahm3nkhalil</span></div>
@@ -371,7 +385,7 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
 
 <div class="app-row rev">
   <div class="app-copy">
-
+   
    <div class="feat"><div class="n">01</div><div><h4>كل الكورس معاك أوفلاين</h4><p>١٦ وحدة و٤ بلاتوهات ومقدمة، ٢١ صفحة كاملة، من غير ما تحتاج نت.</p></div></div>
    <div class="feat"><div class="n">02</div><div><h4>شرح وحوار وكلمات وجمل</h4><p>كل وحدة فيها شرح القاعدة، حوار، كلمات، جمل كاملة، ترجمة وإملاء.</p></div></div>
    <div class="feat"><div class="n">03</div><div><h4>تمارين وامتحان بعد كل وحدة</h4><p>تتمرن على اللي خدته، وامتحان في الآخر، ومتابعة للي خلصته.</p></div></div>
@@ -546,6 +560,53 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
       wrap.hidden=false;
     })
     .catch(function(){});
+})();
+
+/* ===== motion additions ===== */
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+ /* hero grid follows the pointer */
+ var hero=document.querySelector('.hero'), hg=document.querySelector('.hero-grid-bg');
+ if(hero&&hg&&!reduce){
+  hero.addEventListener('mousemove',function(e){
+   var r=hero.getBoundingClientRect();
+   var dx=((e.clientX-r.left)/r.width-.5), dy=((e.clientY-r.top)/r.height-.5);
+   hg.style.transform='translate3d('+(dx*-18).toFixed(1)+'px,'+(dy*-14).toFixed(1)+'px,0)';
+  });
+ }
+
+ /* phone tilt */
+ if(!reduce){
+  Array.prototype.forEach.call(document.querySelectorAll('.shot'),function(sh){
+   sh.addEventListener('mousemove',function(e){
+    var r=sh.getBoundingClientRect();
+    var dx=((e.clientX-r.left)/r.width-.5), dy=((e.clientY-r.top)/r.height-.5);
+    sh.style.transform='perspective(900px) rotateY('+(dx*7).toFixed(2)+'deg) rotateX('+(dy*-7).toFixed(2)+'deg)';
+   });
+   sh.addEventListener('mouseleave',function(){sh.style.transform=''});
+  });
+ }
+
+ /* version count-up */
+ var ver=document.getElementById('ver');
+ if(ver&&!reduce){
+  var played=false;
+  var run=function(){
+   if(played) return; var txt=(ver.textContent||'').trim();
+   var m=txt.match(/^(\d+)\.(\d+)\.(\d+)$/); if(!m) return; played=true;
+   var a=+m[1],b=+m[2],c=+m[3], t0=performance.now(), dur=900;
+   function f(t){var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    ver.textContent=Math.round(a*e)+'.'+Math.round(b*e)+'.'+Math.round(c*e);
+    if(p<1) requestAnimationFrame(f); else ver.textContent=a+'.'+b+'.'+c;}
+   requestAnimationFrame(f);
+  };
+  if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect()}})},{threshold:.4});
+   io.observe(ver);
+  }
+  setTimeout(run,3500);
+ }
 })();
 </script>
 </body></html>
