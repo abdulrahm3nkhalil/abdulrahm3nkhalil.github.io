@@ -285,7 +285,7 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
 
  <div class="app-row">
   <div class="app-copy">
-   <div class="app-name"><h3>AK Grab</h3><div class="app-meta">الإصدار 4.0.3 <i>·</i> تحديث أسبوعي</div></div>
+   <div class="app-name"><h3>AK Grab</h3><div class="app-meta">الإصدار <span id="ver">4.0.3</span> <i>·</i> تحديث أسبوعي</div></div>
    <p class="lead">تحميل فيديو وصوت من أي لينك. تلصق اللينك، تختار الجودة اللي انت عايزها، والملف ينزل على جهازك.</p>
    <div class="feat"><div class="n">01</div><div><h4>كل الجودات قدامك قبل التحميل</h4><p>فيديو وصوت، منفصلين وواضحين بالحجم. انت اللي تختار، مش التطبيق.</p></div></div>
    <div class="feat"><div class="n">02</div><div><h4>التحميل بيكمّل لو التطبيق اتقفل</h4><p>قفلت الموبايل أو التطبيق فصل؟ التحميل يكمّل من نفس النقطة بدل ما يبدأ من الأول.</p></div></div>
@@ -446,6 +446,21 @@ footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
      window.scrollTo({top:top,behavior:'smooth'});
    });
  });
+})();
+</script>
+<script>
+(function(){
+  var els=[document.getElementById('ver')];
+  if(!els[0])return;
+  fetch('https://api.github.com/repos/abdulrahm3nkhalil/ak-grab/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||!d.tag_name)return;
+      var v=String(d.tag_name).replace(/^v/,'');
+      if(!/^\d+\.\d+/.test(v))return;
+      els.forEach(function(el){if(el)el.textContent=v;});
+    })
+    .catch(function(){});
 })();
 </script>
 </body></html>
